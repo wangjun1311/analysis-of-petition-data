@@ -1,0 +1,32 @@
+spring:
+  # ?????
+  datasource:
+    url: jdbc:mysql://localhost:3306/tmri_analyse?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+debug: false
+logging:
+  level:
+    root: INFO
+    org.springframework.boot.autoconfigure: INFO
+# MyBatis-Plus??
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml # Mapper XML????
+  type-aliases-package: com.buganle.petition.entity # ??????
+  configuration:
+    map-underscore-to-camel-case: true # ??????
+  #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # ??SQL??
+  global-config:
+    db-config:
+      id-type: AUTO # ????
+# ???????OpenAI??????????????????
+
+llm:
+  api:
+    url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions # ???????
+    key: sk-qofgecixjyrrppqhwelghtsrfbubxwbwzoyfguiolyuyyfeb # ???API??
+    #    url: https://api.siliconflow.cn/v1/chat/completions # ???????
+    #    key: sk-qofgecixjyrrppqhwelghtsrfbubxwbwzoyfguiolyuyyfeb # ???API??
+    model: Qwen/Qwen2.5-7B-Instruct # ????
+    timeout: 30000 # ??????????
