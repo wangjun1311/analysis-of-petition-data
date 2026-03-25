@@ -46,4 +46,16 @@ public class PetitionInfoService {
         }
         return petitionInfoList.size();
     }
+
+    public String test() {
+        try {
+            String llmResult = openAIService.analyzePetitionContent("");
+            return llmResult;
+        } catch (Exception e) {
+            System.err.println("调用大模型失败，原因：" + e.getMessage());
+        }
+        return null;
+    }
+
+
 }
