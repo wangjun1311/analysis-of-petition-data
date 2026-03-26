@@ -24,7 +24,7 @@ public class PetitionInfoService {
     private OpenAIService openAIService;
 
     public int batchProcessUnHandledPetitions() {
-        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledForUpdate(0, 2);
+        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledForUpdate(0, 1);
         // 处理当前批数据
         for (PetitionInfo petition : petitionInfoList) {
             try {
