@@ -24,15 +24,15 @@ public class PetitionInfoService {
     private OpenAIService openAIService;
 
     public int batchProcessUnHandledPetitions() {
-        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledForUpdate(0, 1);
+        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledForUpdate(0, 3);
         // 处理当前批数据
         for (PetitionInfo petition : petitionInfoList) {
             try {
                 // 调用大模型解析（耗时操作，事务已提交，锁已释放）
                 String llmResult = openAIService.analyzePetitionContent(petition.getContent());
+                System.out.println(llmResult);
                 JSONObject analysisJson = JSONObject.parseObject(llmResult);
 
-                System.out.println(llmResult);
                 // 5. 保存解析结果
                 petition.setSubject(analysisJson.getString("subject"));
                 petition.setAppealL1(analysisJson.getString("appeal_l1"));

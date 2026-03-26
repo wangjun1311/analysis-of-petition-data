@@ -168,17 +168,10 @@ public class OpenAIService {
                         "【输出要求】\n" +
                         "1. 必须返回标准JSON格式\n" +
                         "2. 如果某维度无法判断，返回其他或空数组\n" +
-                        "3. 同一维度可包含多个分类，用数组表示\n" +
+                        "3. 同一维度可包含多个分类，用分号隔开\n" +
                         "4. 给出判断依据\n\n" +
                         "【输出格式】\n" +
-                        "{\n" +
-                        " subject: 主体类型,\n" +
-                        " appeal_l1: 群众诉求大类,\n" +
-                        " appeal_l2: 群众诉求小类,\n" +
-                        " focus_l1: 信访焦点大类,\n" +
-                        " focus_l2: 信访焦点小类,\n" +
-                        " comment: 判断依据\n" +
-                        "}";
+                        "{subject: 主体类型, appeal_l1: 群众诉求大类, appeal_l2: 群众诉求小类, focus_l1: 信访焦点大类, focus_l2: 信访焦点小类, comment: 判断依据}";
         return String.format(prompt, petitionContent);
     }
 
