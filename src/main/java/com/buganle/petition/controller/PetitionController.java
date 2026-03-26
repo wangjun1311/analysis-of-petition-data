@@ -29,4 +29,13 @@ public class PetitionController {
         return "批量处理完成，共处理 " + count + " 条数据";
     }
 
+    /**
+     * 批量处理接口（不变）
+     */
+    @GetMapping("/test")
+    public String test() {
+        String test = petitionInfoService.test();
+        return test;
+    }
+
 }

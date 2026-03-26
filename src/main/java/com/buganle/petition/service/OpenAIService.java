@@ -50,7 +50,9 @@ public class OpenAIService {
         //         "  \"problem\": \"提取的投诉问题（简要总结）\"\n" +
         //         "}\n" +
         //         "信访内容：%s", content);
-        String prompt = buildPrompt(content);
+//        String prompt = buildPrompt(content);
+
+        String prompt = "请介绍一下你自己";
 
         // 2. 构建请求参数
         Map<String, Object> requestBodyMap = new HashMap<>();
@@ -75,7 +77,7 @@ public class OpenAIService {
         // 4. 构建完整请求
         Request request = new Request.Builder()
                 .url(llmProperties.getUrl())
-                .addHeader("Authorization", "Bearer " + llmProperties.getKey())
+//                .addHeader("Authorization", "Bearer " + llmProperties.getKey())
                 .addHeader("Content-Type", "application/json")
                 .post(requestBody) // 直接传入构建好的 RequestBody
                 .build(); // 这里的 build() 是 Request.Builder 的，没问题
