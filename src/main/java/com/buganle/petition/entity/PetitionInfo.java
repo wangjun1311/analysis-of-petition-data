@@ -19,14 +19,14 @@ public class PetitionInfo {
     private String date;
 
     private String location;
-
+    private String violation;
     private String content;
 
-    private String filed;
-
-    private String violation;
-
-    private String focus;
+    private String subject;
+    private String appealL1;
+    private String appealL2;
+    private String focusL1;
+    private String focusL2;
 
     private Integer status;
 }

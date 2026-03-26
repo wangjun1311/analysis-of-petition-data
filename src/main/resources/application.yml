@@ -24,11 +24,11 @@ mybatis-plus:
 
 llm:
   api:
-    url: http://localhost:11434/v1/chat/completions
-#    url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions # ???????
-    key: sk-qofgecixjyrrppqhwelghtsrfbubxwbwzoyfguiolyuyyfeb # ???API??
-    #    url: https://api.siliconflow.cn/v1/chat/completions # ???????
+#    url: http://localhost:11434/v1/chat/completions
+    #    url: https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions # ???????
     #    key: sk-qofgecixjyrrppqhwelghtsrfbubxwbwzoyfguiolyuyyfeb # ???API??
-#    model: Qwen/Qwen2.5-7B-Instruct # ????
-    model: deepseek-r1:8b
+    url: https://api.siliconflow.cn/v1/chat/completions # ???????
+    key: sk-nzneissczibzvcsqltxzuigrxyxuzmauvlnxbuovwsftnoho # ???API??
+    model: Qwen/Qwen2.5-7B-Instruct # ????
+    #    model: deepseek-r1:8b
     timeout: 30000 # ??????????

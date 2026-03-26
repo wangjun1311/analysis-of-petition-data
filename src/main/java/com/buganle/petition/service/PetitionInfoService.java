@@ -32,14 +32,18 @@ public class PetitionInfoService {
                 String llmResult = openAIService.analyzePetitionContent(petition.getContent());
                 JSONObject analysisJson = JSONObject.parseObject(llmResult);
 
+                System.out.println(llmResult);
                 // 5. 保存解析结果
-                // petition.setFiled(analysisJson.getString("time"));
-                // petition.setViolation(analysisJson.getString("location"));
-                // petition.setFocus(analysisJson.getString("problem"));
-                System.out.println("问题大类:" + analysisJson.getString("问题大类"));
-                System.out.println("具体事由:" + analysisJson.getString("具体事由"));
-                System.out.println("涉及对象:" + analysisJson.getString("涉及对象"));
-                System.out.println("诉求类型:" + analysisJson.getString("诉求类型"));
+                petition.setSubject(analysisJson.getString("subject"));
+                petition.setAppealL1(analysisJson.getString("appeal_l1"));
+                petition.setAppealL2(analysisJson.getString("appeal_l2"));
+                petition.setFocusL1(analysisJson.getString("focus_l1"));
+                petition.setFocusL2(analysisJson.getString("focus_l2"));
+                petitionInfoMapper.updatePetitionInfo(petition);
+                // System.out.println("问题大类:" + analysisJson.getString("问题大类"));
+                // System.out.println("具体事由:" + analysisJson.getString("具体事由"));
+                // System.out.println("涉及对象:" + analysisJson.getString("涉及对象"));
+                // System.out.println("诉求类型:" + analysisJson.getString("诉求类型"));
             } catch (Exception e) {
                 System.err.println("处理数据失败：" + petition.getId() + "，原因：" + e.getMessage());
             }
