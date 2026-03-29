@@ -27,6 +27,6 @@ public class PetitionInfo {
     private String appealL2;
     private String focusL1;
     private String focusL2;
-
+    private String comment;
     private Integer status;
 }

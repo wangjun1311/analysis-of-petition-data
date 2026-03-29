@@ -30,15 +30,17 @@ public class PetitionInfoService {
             try {
                 // 调用大模型解析（耗时操作，事务已提交，锁已释放）
                 String llmResult = openAIService.analyzePetitionContent(petition.getContent());
+                System.out.println(petition.getContent());
                 System.out.println(llmResult);
                 JSONObject analysisJson = JSONObject.parseObject(llmResult);
 
                 // 5. 保存解析结果
-                petition.setSubject(analysisJson.getString("subject"));
-                petition.setAppealL1(analysisJson.getString("appeal_l1"));
-                petition.setAppealL2(analysisJson.getString("appeal_l2"));
-                petition.setFocusL1(analysisJson.getString("focus_l1"));
-                petition.setFocusL2(analysisJson.getString("focus_l2"));
+                // petition.setSubject(analysisJson.getString("subject"));
+                // petition.setAppealL1(analysisJson.getString("appeal_l1"));
+                // petition.setAppealL2(analysisJson.getString("appeal_l2"));
+                // petition.setFocusL1(analysisJson.getString("focus_l1"));
+                // petition.setFocusL2(analysisJson.getString("focus_l2"));
+                // petition.setComment(analysisJson.getString("comment"));
                 petitionInfoMapper.updatePetitionInfo(petition);
                 // System.out.println("问题大类:" + analysisJson.getString("问题大类"));
                 // System.out.println("具体事由:" + analysisJson.getString("具体事由"));
