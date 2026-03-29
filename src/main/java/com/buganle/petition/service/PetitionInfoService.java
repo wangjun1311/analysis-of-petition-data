@@ -24,7 +24,7 @@ public class PetitionInfoService {
     private OpenAIService openAIService;
 
     public int batchProcessUnHandledPetitions() {
-        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledForUpdate(0, 3);
+        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledForUpdate(0, 10);
         // 处理当前批数据
         for (PetitionInfo petition : petitionInfoList) {
             try {
@@ -32,15 +32,17 @@ public class PetitionInfoService {
                 String llmResult = openAIService.analyzePetitionContent(petition.getContent());
                 System.out.println(petition.getContent());
                 System.out.println(llmResult);
-                JSONObject analysisJson = JSONObject.parseObject(llmResult);
+                JSONObject analysisJson = JSONObject.parseObject(this.cleanJsonResponse(llmResult));
 
                 // 5. 保存解析结果
-                // petition.setSubject(analysisJson.getString("subject"));
-                // petition.setAppealL1(analysisJson.getString("appeal_l1"));
-                // petition.setAppealL2(analysisJson.getString("appeal_l2"));
-                // petition.setFocusL1(analysisJson.getString("focus_l1"));
-                // petition.setFocusL2(analysisJson.getString("focus_l2"));
-                // petition.setComment(analysisJson.getString("comment"));
+                petition.setSubject(analysisJson.getString("identity"));
+                petition.setAppealL1(analysisJson.getString("appeal_level1"));
+                petition.setAppealL2(analysisJson.getString("appeal_level2"));
+                petition.setAppealL3(analysisJson.getString("appeal_level3"));
+                petition.setFocusL1(analysisJson.getString("focus_level1"));
+                petition.setFocusL2(analysisJson.getString("focus_level2"));
+                petition.setFocusL3(analysisJson.getString("focus_level3"));
+                petition.setConfidence(analysisJson.getString("confidence"));
                 petitionInfoMapper.updatePetitionInfo(petition);
                 // System.out.println("问题大类:" + analysisJson.getString("问题大类"));
                 // System.out.println("具体事由:" + analysisJson.getString("具体事由"));
@@ -51,6 +53,23 @@ public class PetitionInfoService {
             }
         }
         return petitionInfoList.size();
+    }
+
+    private String cleanJsonResponse(String rawResponse) {
+        // 去除前后空白
+        String trimmed = rawResponse.trim();
+        // 如果以 ```json 或 ``` 开头，去除之
+        if (trimmed.startsWith("```json")) {
+            trimmed = trimmed.substring(7);
+        } else if (trimmed.startsWith("```")) {
+            trimmed = trimmed.substring(3);
+        }
+        // 如果以 ``` 结尾，去除之
+        if (trimmed.endsWith("```")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 3);
+        }
+        // 再次去除可能的首尾空白
+        return trimmed.trim();
     }
 
     public String test() {

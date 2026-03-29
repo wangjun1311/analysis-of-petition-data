@@ -29,7 +29,8 @@ public interface PetitionInfoMapper extends BaseMapper<PetitionInfo> {
      * 加行锁查询待处理数据
      * 保证同一时间只有一个线程能获取这批数据
      */
-    @Update("UPDATE petition_info SET subject = #{subject}, appeal_l1 = #{appealL1}, appeal_l2 = #{appealL2}, focus_l1 = #{focusL1}, focus_l2 = #{focusL2}, comment = #{comment}, status = 1 WHERE id = #{id}")
+    @Update("UPDATE petition_info SET subject = #{subject}, appeal_l1 = #{appealL1}, appeal_l2 = #{appealL2}, appeal_l3 = #{appealL3}, " +
+            "focus_l1 = #{focusL1}, focus_l2 = #{focusL2}, focus_l3 = #{focusL3}, confidence = #{confidence}, status = 1 WHERE id = #{id}")
     int updatePetitionInfo(PetitionInfo param);
 
     /**

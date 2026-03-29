@@ -25,7 +25,9 @@ public class PetitionController {
      */
     @GetMapping("/process")
     public String batchProcess() {
+        System.out.println("-----------------------开始分析-----------------------");
         int count = petitionInfoService.batchProcessUnHandledPetitions();
+        System.out.println("-----------------------分析完成-----------------------");
         return "批量处理完成，共处理 " + count + " 条数据";
     }
 

@@ -25,8 +25,10 @@ public class PetitionInfo {
     private String subject;
     private String appealL1;
     private String appealL2;
+    private String appealL3;
     private String focusL1;
     private String focusL2;
-    private String comment;
+    private String focusL3;
+    private String confidence;
     private Integer status;
 }
