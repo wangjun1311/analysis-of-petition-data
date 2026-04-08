@@ -23,10 +23,10 @@ public class PetitionController {
     /**
      * 批量处理接口（不变）
      */
-    @GetMapping("/process")
-    public String batchProcess() {
+    @GetMapping("/processSubject")
+    public String processSubject() {
         System.out.println("-----------------------开始分析-----------------------");
-        int count = petitionInfoService.batchProcessUnHandledPetitions();
+        int count = petitionInfoService.processSubject();
         System.out.println("-----------------------分析完成-----------------------");
         return "批量处理完成，共处理 " + count + " 条数据";
     }
@@ -34,10 +34,21 @@ public class PetitionController {
     /**
      * 批量处理接口（不变）
      */
-    @GetMapping("/test")
-    public String test() {
-        String test = petitionInfoService.test();
-        return test;
+    @GetMapping("/processAppeal")
+    public String processAppeal() {
+        System.out.println("-----------------------开始分析-----------------------");
+        int count = petitionInfoService.processAppeal();
+        return "批量处理完成，共处理 " + count + " 条数据";
+    }
+
+    /**
+     * 批量处理接口（不变）
+     */
+    @GetMapping("/processFocus")
+    public String processFocus() {
+        System.out.println("-----------------------开始分析-----------------------");
+        int count = petitionInfoService.processFocus();
+        return "批量处理完成，共处理 " + count + " 条数据";
     }
 
 }

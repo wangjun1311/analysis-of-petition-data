@@ -138,12 +138,14 @@ public class OpenAIService {
         }
     }
 
+
+
     private String buildPrompt(String rawContent) {
         String identityEnum = "汽车驾驶人,货车驾驶人,校车驾驶人,摩托车驾驶人,电动自行车驾驶人,行人,驾照学习者,公司企业工作人员,交警,辅警,交警家属,其他";
         String appealThreeLevels = this.getAppealThreeLevels();
         String focusThreeLevels = this.getFocusThreeLevels();
 
-        return "你是一个信访内容智能分类专家。请根据给定的分类体系，分析以下信访内容，输出JSON格式的结果。\n\n" +
+        return "你是一个交管领域信访内容智能分类专家。请根据给定的分类体系，分析以下信访内容，输出JSON格式的结果。\n\n" +
                 "【分类体系】\n" +
                 "一、信访人员身份（单选）：\n" +
                 "[" + identityEnum + "]\n\n" +
@@ -179,25 +181,7 @@ public class OpenAIService {
                 "}";
     }
 
-    private String buildIdentityPrompt(String rawContent) {
-        String identityEnum = "汽车驾驶人,货车驾驶人,校车驾驶人,摩托车驾驶人,电动自行车驾驶人,行人,驾照学习者,公司企业工作人员,交警,辅警,交警家属,其他";
 
-        return "你是一个信访内容智能分类专家。请根据给定的分类体系，分析以下信访内容，输出JSON格式的结果。\n\n" +
-                "【分类体系】\n" +
-                "信访人员身份（单选）：\n" +
-                "[" + identityEnum + "]\n\n" +
-                "【输入信访内容】：\n" +
-                rawContent + "\n\n" +
-                "【输出要求】：\n" +
-                "1. **重要：只输出纯JSON对象，不要包含任何代码块标记（如```json或```），不要有任何额外的解释、注释或文本。输出必须以 { 开头，以 } 结束。**\n" +
-                "2. identity字段：字符串，从身份枚举中选择一个最匹配的，无法确定填\"其他\"。\n" +
-                "3. confidence字段：浮点数0-1，表示整体置信度。\n" +
-                "示例输出格式：\n" +
-                "{\n" +
-                "  \"identity\": \"汽车驾驶人\",\n" +
-                "  \"confidence\": 0.92\n" +
-                "}";
-    }
 
     /**
      * 生成三级焦点详情（直接拼接）

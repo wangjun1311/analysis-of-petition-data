@@ -29,6 +29,7 @@ public class PetitionInfo {
     private String focusL1;
     private String focusL2;
     private String focusL3;
-    private String confidence;
-    private Integer status;
+    private Integer status1;
+    private Integer status2;
+    private Integer status3;
 }
