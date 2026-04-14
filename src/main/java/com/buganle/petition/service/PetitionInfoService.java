@@ -1,15 +1,12 @@
 package com.buganle.petition.service;
 
-import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.buganle.petition.entity.PetitionInfo;
 import com.buganle.petition.mapper.PetitionInfoMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -95,67 +92,6 @@ public class PetitionInfoService {
         return count;
     }
 
-    public int batchProcessSubject1() {
-        int count = 0;
-        // 1. 查询待处理数据（增加超时控制和日志）
-        List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledSubject(5);
-        if (petitionInfoList == null || petitionInfoList.isEmpty()) {
-            log.info("没有待处理的身份识别数据");
-            return 0;
-        }
-        try {
-            // 2. 构建批量提示词并调用大模型
-            String llmResult = openAIService.call(this.buildIdentityPrompt1(petitionInfoList));
-            if (StringUtils.isBlank(llmResult)) {
-                log.error("大模型返回结果为空");
-                petitionInfoMapper.batchUpdatePetitionSubjectStatus(petitionInfoList);
-                return 0;
-            }
-
-            log.info("大模型返回结果: {}", llmResult);
-
-            // 3. 清理和解析返回结果
-            String cleanedResult = cleanJsonResponse(llmResult);
-            JSONArray jsonArray = JSONObject.parseArray(cleanedResult);
-            if (jsonArray == null || jsonArray.isEmpty()) {
-                log.error("解析后的JSON数组为空，原始返回: {}", llmResult);
-                petitionInfoMapper.batchUpdatePetitionSubjectStatus(petitionInfoList);
-                return 0;
-            }
-
-            // 4. 构建ID到身份结果的映射
-            HashMap<String, String> identityMap = new HashMap<>();
-            for (int i = 0; i < jsonArray.size(); i++) {
-                JSONObject item = jsonArray.getJSONObject(i);
-                String id = item.getString("id");
-                String identity = item.getString("identity");
-                if (StringUtils.isNotBlank(id) && StringUtils.isNotBlank(identity)) {
-                    identityMap.put(id, identity);
-                } else {
-                    log.warn("解析结果中缺少id或identity字段: {}", item);
-                }
-            }
-
-            log.info("成功解析到 {} 条身份识别结果", identityMap.size());
-            // 5. 批量更新数据库（优化为批量更新）
-            for (PetitionInfo petition : petitionInfoList) {
-                if (identityMap.containsKey(String.valueOf(petition.getId()))) {
-                    petition.setSubject(identityMap.get(String.valueOf(petition.getId())));
-                    petitionInfoMapper.updatePetitionSubject(petition);
-                    count ++;
-                }else {
-                    log.warn("未找到ID: {} 的身份识别结果", petition.getId());
-                    petitionInfoMapper.updatePetitionSubjectStatus(petition);
-                }
-            }
-        } catch (Exception e) {
-            petitionInfoMapper.batchUpdatePetitionSubjectStatus(petitionInfoList);
-            System.err.println("处理数据失败：" + petitionInfoList.get(0).getId() + "，原因：" + e.getMessage());
-        }
-        return count;
-    }
-
-
 
     public int batchProcessAppeal() {
         List<PetitionInfo> petitionInfoList = petitionInfoMapper.selectUnHandledAppeal(5);
@@ -224,38 +160,6 @@ public class PetitionInfoService {
                 "2. identity字段：字符串，从身份枚举中选择一个最匹配的，无法确定填\"其他\"。\n" +
                 "示例输出格式：\n" +
                 "{\"identity\": \"汽车驾驶人\"}";
-    }
-
-    private String buildIdentityPrompt1(List<PetitionInfo> petitionInfoList) {
-        String identityEnum = "汽车驾驶人,货车驾驶人,校车驾驶人,摩托车驾驶人,电动自行车驾驶人,行人,驾照学习者,公司企业工作人员,交警,辅警,交警家属,其他";
-        // 构建待分析的内容列表
-        String itemsText = "";
-        for (int i = 0; i < petitionInfoList.size(); i++) {
-            PetitionInfo item = petitionInfoList.get(i);
-            itemsText += "\n【条目" + (i + 1) + "】（ID: " + item.getId() + "）\n";
-            itemsText += item.getContent() + "\n";
-            itemsText += "---\n";
-        }
-        log.info(itemsText);
-        return "你是交管领域信访数据分析专家，请根据以下信访内容，识别信访所涉及当事人的身份。\n\n" +
-                "【重要说明】\n" +
-                "1. 每条内容是独立的，请分别分析，不要混淆。\n" +
-                "2. 只需要分析信访内容中和交管领域相关的内容就好。\n" +
-                "3. 信访人可能是当事人本人，也可能是当事人的朋友或家属代为反映问题。无论信访人是谁，你需要识别的是【当事人的身份】，而不是信访人自己的身份。\n\n" +
-                "【可选身份】\n" +
-                "[" + identityEnum + "]\n\n" +
-                "【待分析的信访内容】\n" +
-                itemsText + "\n\n" +
-                "【输出要求】：\n" +
-                "1. 为每条内容输出一个JSON对象，将所有结果放入一个数组。\n" +
-                "2. id字段：【重要】返回的id字段必须是上面提供的原始ID值，不能自己编造或使用序号。 \n" +
-                "3. identity字段：字符串，从身份枚举中选择一个最匹配的，无法确定填\"其他\"。\n\n" +
-                "【输出格式示例】\n" +
-                "[\n" +
-                "  {\"id\": 1, \"identity\": \"汽车驾驶人\"},\n" +
-                "  {\"id\": 2, \"identity\": \"电动自行车驾驶人\"},\n" +
-                "  {\"id\": 3, \"identity\": \"行人\"}\n" +
-                "]";
     }
 
     /**
