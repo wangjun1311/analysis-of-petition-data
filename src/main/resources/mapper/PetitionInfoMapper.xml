@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.buganle.petition.mapper.PetitionInfoMapper">
+
+    <resultMap id="PetitionInfoResult" type="com.buganle.petition.entity.PetitionInfo">
+        <id property="id" column="id"/>
+        <result property="number" column="number"/>
+        <result property="name" column="name"/>
+        <result property="content" column="content"/>
+        <result property="subject" column="subject"/>
+        <result property="appealL1" column="appeal_l1"/>
+        <result property="appealL2" column="appeal_l2"/>
+        <result property="appealL3" column="appeal_l3"/>
+        <result property="focusL1" column="focus_l1"/>
+        <result property="focusL2" column="focus_l2"/>
+        <result property="focusL3" column="focus_l3"/>
+        <result property="status1" column="status1"/>
+        <result property="status2" column="status2"/>
+        <result property="status3" column="status3"/>
+    </resultMap>
+
+    <!-- 分页查询信访数据列表 -->
+    <select id="selectPetitionList" resultMap="PetitionInfoResult">
+        SELECT * FROM petition_info WHERE 1=1
+        <if test="params.number != null and params.number != ''">
+            AND number LIKE CONCAT('%', #{params.number}, '%')
+        </if>
+        <if test="params.date != null and params.date != ''">
+            AND date = #{params.date}
+        </if>
+        <if test="params.location != null and params.location != ''">
+            AND location LIKE CONCAT('%', #{params.location}, '%')
+        </if>
+        <if test="params.subject != null and params.subject != ''">
+            AND subject = #{params.subject}
+        </if>
+        <if test="params.appealL1 != null and params.appealL1 != ''">
+            AND appeal_l1 LIKE CONCAT('%', #{params.appealL1}, '%')
+        </if>
+        <if test="params.appealL2 != null and params.appealL2 != ''">
+            AND appeal_l2 LIKE CONCAT('%', #{params.appealL2}, '%')
+        </if>
+        <if test="params.appealL3 != null and params.appealL3 != ''">
+            AND appeal_l3 LIKE CONCAT('%', #{params.appealL3}, '%')
+        </if>
+        <if test="params.focusL1 != null and params.focusL1 != ''">
+            AND focus_l1 LIKE CONCAT('%', #{params.focusL1}, '%')
+        </if>
+        <if test="params.focusL2 != null and params.focusL2 != ''">
+            AND focus_l2 LIKE CONCAT('%', #{params.focusL2}, '%')
+        </if>
+        <if test="params.focusL3 != null and params.focusL3 != ''">
+            AND focus_l3 LIKE CONCAT('%', #{params.focusL3}, '%')
+        </if>
+        ORDER BY id DESC
+    </select>
+
+</mapper>

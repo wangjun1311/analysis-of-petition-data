@@ -1,13 +1,18 @@
 package com.buganle.petition.service;
 
 import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.buganle.petition.dto.PetitionQueryDTO;
 import com.buganle.petition.entity.PetitionInfo;
 import com.buganle.petition.mapper.PetitionInfoMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Author:WJ
@@ -450,5 +455,33 @@ public class PetitionInfoService {
         // 再次去除可能的首尾空白
         return trimmed.trim();
     }
+
+    // ==================== 新增方法 ====================
+
+    /**
+     * 分页查询信访数据列表（使用 DTO）
+     */
+    public IPage<PetitionInfo> queryPetitionList(PetitionQueryDTO queryDTO) {
+        Page<PetitionInfo> page = new Page<>(queryDTO.getPageNum(), queryDTO.getPageSize());
+        Map<String, Object> params = queryDTO.toMap();
+        IPage<PetitionInfo> petitionInfoIPage = petitionInfoMapper.selectPetitionList(page, params);
+        return petitionInfoIPage;
+    }
+
+    /**
+     * 根据 ID 获取详情
+     */
+    public PetitionInfo getPetitionById(Long id) {
+        return petitionInfoMapper.selectById(id);
+    }
+
+    /**
+     * 更新信访数据
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public int updatePetition(PetitionInfo petitionInfo) {
+        return petitionInfoMapper.updatePetition(petitionInfo);
+    }
+
 
 }

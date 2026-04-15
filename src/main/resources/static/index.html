@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信访数据智能分析管理系统</title>
+    <!-- EasyUI 样式 -->
+    <link rel="stylesheet" type="text/css" href="https://www.jeasyui.com/easyui/themes/default/easyui.css">
+    <link rel="stylesheet" type="text/css" href="https://www.jeasyui.com/easyui/themes/icon.css">
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+
+    <!-- jQuery -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- EasyUI -->
+    <script type="text/javascript" src="https://www.jeasyui.com/easyui/jquery.easyui.min.js"></script>
+    <script type="text/javascript" src="https://www.jeasyui.com/easyui/locale/easyui-lang-zh_CN.js"></script>
+
+    <!-- 自定义 JS -->
+    <script type="text/javascript" src="js/utils.js"></script>
+    <script type="text/javascript" src="js/petition.js"></script>
+</head>
+<body class="easyui-layout">
+
+<!-- 顶部工具栏区域 -->
+<div data-options="region:'north',border:false" style="height:60px;background:#2c3e50;padding:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:100%;">
+        <h1 style="color:white;margin:0;font-size:24px;">📊 信访数据智能分析管理系统</h1>
+    </div>
+</div>
+
+<!-- 左侧筛选面板区域 -->
+<div data-options="region:'west',split:true" style="width:280px;padding:10px;" title="🔍 高级筛选">
+    <form id="searchForm">
+
+        <div style="margin-bottom:15px;">
+            <label style="display:block;margin-bottom:5px;">身份：</label>
+            <select id="searchSubject" class="easyui-combobox" style="width:100%;" data-options="panelHeight:'auto'">
+                <option value="">全部</option>
+                <option value="汽车驾驶人">汽车驾驶人</option>
+                <option value="货车驾驶人">货车驾驶人</option>
+                <option value="校车驾驶人">校车驾驶人</option>
+                <option value="摩托车驾驶人">摩托车驾驶人</option>
+                <option value="电动自行车驾驶人">电动自行车驾驶人</option>
+                <option value="行人">行人</option>
+                <option value="驾照学习者">驾照学习者</option>
+                <option value="公司企业工作人员">公司企业工作人员</option>
+                <option value="交警">交警</option>
+                <option value="辅警">辅警</option>
+                <option value="交警家属">交警家属</option>
+                <option value="其他">其他</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label style="display:block;margin-bottom:5px;">诉求一级分类：</label>
+            <select id="searchAppealL1" class="easyui-combobox" style="width:100%;" data-options="panelHeight:'auto'">
+                <option value="">全部</option>
+                <option value="申诉求决类">申诉求决类</option>
+                <option value="建议意见类">建议意见类</option>
+                <option value="检举控告类">检举控告类</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label style="display:block;margin-bottom:5px;">焦点一级分类：</label>
+            <select id="searchFocusL1" class="easyui-combobox" style="width:100%;" data-options="panelHeight:'auto'">
+                <option value="">全部</option>
+                <option value="道路交通事故处理">道路交通事故处理</option>
+                <option value="道路交通执勤执法">道路交通执勤执法</option>
+                <option value="机动车和驾驶人管理">机动车和驾驶人管理</option>
+                <option value="公安交通管理信息服务">公安交通管理信息服务</option>
+                <option value="违法违纪类">违法违纪类</option>
+                <option value="内部组织人事">内部组织人事</option>
+                <option value="其他类投诉">其他类投诉</option>
+            </select>
+        </div>
+    </form>
+    <div style="margin-top:20px;">
+        <a id="btnSearch" class="easyui-linkbutton" data-options="iconCls:'icon-search',size:'large'"
+           style="width:100%;margin-top:10px;">
+            查询
+        </a>
+    </div>
+</div>
+
+<!-- 中间数据表格区域 -->
+<div data-options="region:'center',border:false">
+    <table id="dgPetition" class="easyui-datagrid" style="width:100%;height:100%;" data-options="border:false">
+        <thead>
+        <tr>
+            <th data-options="field:'id',width:10,sortable:true">ID</th>
+            <th data-options="field:'number',width:30,sortable:true">编号</th>
+            <th data-options="field:'content',width:30">信访内容</th>
+            <th data-options="field:'subject',width:30">身份</th>
+            <th data-options="field:'appealL1',width:30">诉求 L1</th>
+            <th data-options="field:'appealL2',width:30">诉求 L2</th>
+            <th data-options="field:'appealL3',width:30">诉求 L3</th>
+            <th data-options="field:'focusL1',width:30">焦点 L1</th>
+            <th data-options="field:'focusL2',width:30">焦点 L2</th>
+            <th data-options="field:'focusL3',width:30">焦点 L3</th>
+            <!--                    <th data-options="field:'status1',width:15,align:'center',formatter:formatStatus">状态</th>-->
+        </tr>
+        </thead>
+        <span style="color:#666;font-size:12px;">双击行可查看详细信息</span>
+    </table>
+</div>
+
+<!-- 详情/编辑对话框 -->
+<div id="dlgDetail" class="easyui-dialog" style="width:960px;height:800px;padding:10px;"
+     data-options="closed:true,modal:true,closable:true,resizable:true"
+     title="📋 信访详情">
+    <div style="padding-top:20px;">
+        <form id="detailForm">
+            <input type="hidden" id="detailId">
+            <table cellpadding="8">
+                <tr>
+                    <td><label>编号：</label></td>
+                    <td><input id="detailNumber" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>信访内容：</label></td>
+                    <td><input id="detailContent" class="easyui-textbox" data-options="multiline:true"
+                               style="width:800px;height:200px;"></td>
+                </tr>
+                <tr>
+                    <td><label>当事人身份：</label></td>
+                    <td><input id="detailSubject" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>诉求 L1：</label></td>
+                    <td><input id="detailAppealL1" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>诉求 L2：</label></td>
+                    <td><input id="detailAppealL2" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>诉求 L3：</label></td>
+                    <td><input id="detailAppealL3" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>焦点 L1：</label></td>
+                    <td><input id="detailFocusL1" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>焦点 L2：</label></td>
+                    <td><input id="detailFocusL2" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+                <tr>
+                    <td><label>焦点 L3：</label></td>
+                    <td><input id="detailFocusL3" class="easyui-textbox" style="width:800px;"></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <div style="text-align:center;padding-top:20px;">
+        <button id="btnSave" class="easyui-linkbutton" data-options="iconCls:'icon-save',size:'large'"
+                onclick="saveDetail()">
+            保存
+        </button>
+        <button id="btnClose" class="easyui-linkbutton" data-options="iconCls:'icon-cancel',size:'large'"
+                onclick="closeDetailDialog()">
+            关闭
+        </button>
+    </div>
+</div>
+
+</body>
+</html>

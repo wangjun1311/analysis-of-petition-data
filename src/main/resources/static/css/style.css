@@ -1,0 +1,230 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* 顶部工具栏样式 */
+.datagrid-toolbar {
+    background: #f5f5f5 !important;
+    border-bottom: 1px solid #ddd !important;
+}
+
+/* 按钮样式优化 */
+.easyui-linkbutton {
+    border-radius: 4px !important;
+    transition: all 0.3s ease !important;
+}
+
+.easyui-linkbutton:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+}
+
+/* 数据表格样式 */
+.datagrid-row-alt {
+    background-color: #f9f9f9;
+}
+
+.datagrid-row-selected {
+    background-color: #ffeaa7 !important;
+}
+
+/* 状态格式化样式 */
+.status-done {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.status-processing {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #95a5a6;
+    font-weight: bold;
+}
+
+/* 操作按钮样式 */
+.operate-btn {
+    margin: 0 2px;
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.operate-btn:hover {
+    background-color: #ecf0f1;
+}
+
+/* 筛选面板样式 */
+.panel-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    font-weight: bold;
+}
+
+/* 表单样式 */
+.textbox, .combobox, .datebox {
+    border-radius: 4px !important;
+}
+
+/* 对话框样式 */
+.window {
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+.window .window-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+}
+
+/* 标签页样式 */
+.tabs-header {
+    background: #f8f9fa !important;
+}
+
+.tabs li a.tabs-inner {
+    border-radius: 4px 4px 0 0 !important;
+}
+
+.tabs li a.tabs-selected {
+    background: white !important;
+    color: #667eea !important;
+    font-weight: bold !important;
+}
+
+/* 进度条样式 */
+.progressbar {
+    border-radius: 15px !important;
+    background: #ecf0f1 !important;
+}
+
+.progressbar-value {
+    background: linear-gradient(90deg, #27ae60, #2ecc71) !important;
+    border-radius: 15px !important;
+}
+
+/* 日志区域样式 */
+#logArea {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.log-info {
+    color: #2c3e50;
+}
+
+.log-success {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.log-error {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.log-warning {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+/* 加载动画 */
+.loading-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.8);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 消息提示样式 */
+.messager-body {
+    border-radius: 8px !important;
+}
+
+.messager-icon {
+    font-size: 32px !important;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .easyui-layout {
+        overflow: auto;
+    }
+    
+    #searchForm {
+        padding: 10px;
+    }
+    
+    .datagrid-btable {
+        font-size: 12px;
+    }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 表格行悬停效果 */
+.datagrid-body tr:hover {
+    background-color: #f5f5f5 !important;
+    transition: background-color 0.2s ease;
+}
+
+/* 重点突出已分析数据 */
+.row-analyzed {
+    background-color: #e8f5e9 !important;
+}
+
+.row-partial {
+    background-color: #fff3e0 !important;
+}
+
+.row-pending {
+    background-color: #ffebee !important;
+}
